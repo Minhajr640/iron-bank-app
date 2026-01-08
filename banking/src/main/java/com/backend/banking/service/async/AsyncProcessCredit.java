@@ -45,7 +45,7 @@ public class AsyncProcessCredit{
 
         Transaction creditTransaction = new Transaction();
         creditTransaction.setType("credit");
-        creditTransaction.setAmount(String.valueOf(transferForm.getTransferAmount()));
+        creditTransaction.setAmount(transferForm.getTransferAmount());
         creditTransaction.setDescription("Transfer from " + transferForm.getAccountToDebit()+" via online banking.");
         creditTransaction.setFromAcc(transferForm.getAccountToDebit());
         creditTransaction.setToAcc(transferForm.getAccountToCredit());

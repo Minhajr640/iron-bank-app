@@ -6,7 +6,12 @@ import { CiMoneyCheck1 } from "react-icons/ci";
 import { MdSavings } from "react-icons/md";
 
 
-// a component 
+/*
+This is meant to be a page where users make a choice between checking and savings account. 
+Once they pick one type of account, after processing, they are asked if they would also like to
+add the opposite type of account. If they do not want the other type, a "skip" button is shown.
+If users pick both types of account, "next" button is shown.
+*/
 function AccountChoiceC() {
 
     const location = useLocation();

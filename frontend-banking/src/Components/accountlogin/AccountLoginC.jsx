@@ -5,6 +5,11 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
+/*
+A component to allow users to log into their online accounts. 
+If logged in successfully, backend server provides a JWT to allow them to make 
+requests to private endpoints.
+*/
 
 function AccountLoginC({setLoggedIn}) {
 
@@ -42,7 +47,7 @@ function AccountLoginC({setLoggedIn}) {
             localStorage.setItem('jwtToken', jwtToken);
             localStorage.setItem('olBankingId', olBankingId);
             setLoggedIn(true);
-
+            console.log(jwtToken);
             navigate('/accDashboard');
         } catch (error) {
             if(error.response && error.response.status === 401) {

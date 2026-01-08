@@ -89,8 +89,8 @@ function FindProfileC() {
             <h4>Fill out the information below to find your profile.</h4>
             <h4>This information is needed to connect your online profile to your acounts.</h4>
 
-            <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                <div className="find-profile-inputs">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="find-profile-inputs">
+                <div>
                 <label>
                     Account Number:
                     <input type="text" placeholder="Enter your bank account # " name="accountNumber"{...register("accountNumber", {required: "Account number is required", minLength: {value: 9, message: "Account number should be 9 digits."}})}></input>
@@ -98,7 +98,7 @@ function FindProfileC() {
                 </label>
                 </div>
 
-                <div className="find-profile-inputs">
+                <div>
                 <label>
                     Phone:
                     <input type="text" placeholder="Enter your phone number" name="phone" {...register("phone", {required: "phone number is required", pattern: { value: /^[0-9]{10}$/, message: "Please enter a valid 10-digit phone number."}})}></input>
@@ -106,16 +106,18 @@ function FindProfileC() {
                 </label>
                 </div>
 
-                <div className="find-profile-inputs">
+                <div>
                 <label>
                     Email:
                     <input type="email" placeholder="Enter your email address" name="email"{...register("email", { required: "Email is required"})}></input>
                     <p>{errors.email?.message}</p>
                 </label>
                 </div>
+                <div>
                 <button type="submit" disabled={!isValid || isSubmitting}>
                     {isSubmitting ? 'Searching...' : 'Find Profile'}
                 </button>
+                </div>
             </form>
         </div>
     )

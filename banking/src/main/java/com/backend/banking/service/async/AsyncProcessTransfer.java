@@ -67,7 +67,8 @@ public class AsyncProcessTransfer {
 
 
 
-            //post the transaction as completed.
+            //stream operation first looks for the transfer in the pending transaction list
+            //and if it finds the transaction, stream changes transactions status to 'completed' and saves it.
             debitTransactions.stream()
             .filter(t -> "pending".equals(t.getStatus())
             && "debit".equals(t.getType())

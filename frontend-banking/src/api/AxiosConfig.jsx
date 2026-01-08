@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 
-// create an axios instance and include the authorization as part of header for every request.
+/*create an axios instance and include the authorization as part of header for every request
+so olBankingId can be extracted from the request header.
+*/
 const api = axios.create({
     baseURL: 'http://localhost:8080'
 });

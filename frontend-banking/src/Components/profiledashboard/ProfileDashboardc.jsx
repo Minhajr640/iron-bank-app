@@ -62,12 +62,12 @@ function ProfileDashboardC() {
 const fetchProfile = async () => {
     try{
         setLoading(true);
-        const response = await api.get("/ironbank/profilepage/viewprofile");
+        const response = await api.get("/ironbank/profilepage");
         setError('');
         setProfile(response.data);
     } catch(err) {
         console.error('Error fetching accounts:', err);
-        setError('Could not to load.')
+        setError('Could not load.')
     } finally {
         setLoading(false);
     }

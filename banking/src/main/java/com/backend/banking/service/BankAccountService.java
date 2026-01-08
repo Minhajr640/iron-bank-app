@@ -88,7 +88,7 @@ public class BankAccountService {
                     transaction.getId(),
                     transaction.getType(),
                     transaction.getDescription(),
-                    transaction.getAmount(),
+                    String.valueOf(transaction.getAmount()),
                     transaction.getDate(),
                     transaction.getNewTotalBalance(),
                     transaction.getStatus()
@@ -153,10 +153,6 @@ public class BankAccountService {
 
     //methods for admin dashboard
     //find all closed accounts
-
-
-
-
     //find all open savings accounts 
     public List<SavingsAccount> findAllOpenSavingsAccounts(String accStatus) {
         return savingsAccService.findAllOpenAccs(accStatus);

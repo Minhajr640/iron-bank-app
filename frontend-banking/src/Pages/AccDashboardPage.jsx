@@ -1,10 +1,10 @@
 import AccDashboardC from "../Components/accDashboard/AccDashboardC";
 import Box from "../Components/Box"
-function AccDashBoardPage() {
+function AccDashBoardPage({setLoggedIn}) {
     return (
         <div>
 
-            <AccDashboardC />
+            <AccDashboardC setLoggedIn={setLoggedIn}/>
         </div>
     );
 }

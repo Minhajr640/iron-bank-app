@@ -16,6 +16,7 @@ public class SavingsAccount extends BankAccount{
  
 
     private double withdrawlLimit;
+    private int accruedInterestDays;
 
 
     @Override

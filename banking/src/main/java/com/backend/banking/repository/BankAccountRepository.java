@@ -33,8 +33,5 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, Intege
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("Select ba from BankAccount ba WHERE ba.accountNumber = :accountNumber")
     BankAccount findByAccountNumberWithLock(@Param("accountNumber") String accountNumber);
-    public static List<BankAccount> findByAccountType(String string) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findByAccountType'");
-    }
+
 }

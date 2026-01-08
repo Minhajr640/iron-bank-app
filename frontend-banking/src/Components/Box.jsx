@@ -34,12 +34,12 @@ function Box({loggedIn,setLoggedIn}) {
                     
                         <DropdownItem>
                             <Link to="/findprofile">
-                                Register Online
+                                <button>Register Online</button>
                             </Link>
                         </DropdownItem>
                         <DropdownItem>
                             <Link to="/accountlogin">
-                                login
+                                <button>login</button>
                             </Link>
                         </DropdownItem>
                     </div>
@@ -48,8 +48,11 @@ function Box({loggedIn,setLoggedIn}) {
                     <div>
                         <DropdownItem>
                             <Link to="/ironbank/profile">
-                                view profile
+                                <button>View profile</button>
                             </Link>
+                        </DropdownItem>
+                        <DropdownItem>
+                            <button to='/accDashboard'>Dashboard</button>
                         </DropdownItem>
                         <DropdownItem>
                             <button onClick={handleLogout}>Logout</button>
@@ -69,7 +72,7 @@ function Box({loggedIn,setLoggedIn}) {
                 content={
                     <div>
                     {!loggedIn && (
-                    <div>
+                    <div className="logged-in-header">
                     
                         <DropdownItem>
                             <Link to="/findprofile">
@@ -84,10 +87,15 @@ function Box({loggedIn,setLoggedIn}) {
                     </div>
                     )}
                     {loggedIn && (
-                    <div>
+                    <div className="logged-in-header">
                         <DropdownItem>
-                            <Link to="/ironbank/profile">
-                                view profile
+                            <Link to="/profile">
+                                <button>View profile</button>
+                            </Link>
+                        </DropdownItem>
+                        <DropdownItem>
+                            <Link to='/accDashboard'>
+                            <button>Dashboard</button>
                             </Link>
                         </DropdownItem>
                         <DropdownItem>

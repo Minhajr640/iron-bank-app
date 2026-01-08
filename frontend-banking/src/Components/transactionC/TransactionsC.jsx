@@ -8,6 +8,10 @@ import Dropdown from "../dropdownComponents/Dropdown/Dropdown";
 import DropdownItem from "../dropdownComponents/DropdownItem/DropdownItem";
 import { Link } from "react-router-dom";
 
+/* 
+A component that can be navigated to from the dashboard page. It allows users to see the transactions
+on the selected account and there is a dropdown list at the top that allows users to selecte other accounts.
+*/
 function TransactionsC() {
 
     const [transactionsOf, setTransactionsOf] = useState([]);
@@ -80,6 +84,7 @@ function TransactionsC() {
             setLoading(true);
         const response = await api.get(`/ironbank/accounts/transactions/${accountNumber}`)
         setTransactionsOf(response.data || []);
+        console.log(transactionsOf);
     } catch(err) {
         console.error('Error fetching transactions:', err);
         setError('Could not load transactions');

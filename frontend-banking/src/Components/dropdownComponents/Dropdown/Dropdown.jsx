@@ -5,7 +5,10 @@ import { useEffect, useRef } from 'react';
 import DropdownButton from '../DropdownButton/DropdownButton';
 import DropdownContent from '../DropdownContent/DropdownContent';
 
-
+/*
+The dropdown component allows me to use a dropdown box.
+It is used in the Box.jsx, TransferformC.jsx, and TransactionsC.jsx file.
+ */
 const Dropdown = ({buttonText,content, showArrow}) => {
 
     const [open, setOpen] = useState(false);

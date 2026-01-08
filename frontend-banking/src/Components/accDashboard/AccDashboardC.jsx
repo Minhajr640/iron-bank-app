@@ -4,8 +4,11 @@ import { useEffect, useState } from "react";
 import api from "../../api/AxiosConfig";
 import { Link } from "react-router-dom";
 
-// A component that is meant to be the dashboard page users are navigated to after loggin in.
-function AccDashboardC() {
+/*A component that is meant to be the dashboard page users are navigated to after loggin in.
+The api call here expects a dashboardRO from the backend which contains list of accounts.
+The dahsboard also includes a button to allow transferring funds between accounts.
+*/
+function AccDashboardC({setLoggedIn}) {
 
     const navigate = useNavigate();
     const [dashboardData, setDashboardData] =useState(null);
@@ -54,6 +57,7 @@ function AccDashboardC() {
     const handleLogout = () => {
         localStorage.removeItem('jwtToken');
         localStorage.removeItem('olBankingId');
+        setLoggedIn(false);
         navigate('/accountlogin');
     }
 
@@ -141,7 +145,7 @@ function AccDashboardC() {
                                 <p>Pending Debit: ${account.pendingDebit.toFixed(2)}</p>
                                 <p>Account Status: {account.accountStatus}</p>
                                 <p>Interest Rate: {account.annualInterestRate}%</p>
-                                <p>Accrued Interest: ${account.accruedInterest}</p>
+                                <p>Accrued Interest: ${account.accruedInterest.toFixed(2)}</p>
                                 <p>Opened: {new Date(account.creationDate).toLocaleDateString()}</p>
                             </div>
                             )}

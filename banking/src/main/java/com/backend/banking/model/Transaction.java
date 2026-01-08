@@ -21,7 +21,7 @@ public class Transaction {
     @GeneratedValue
     private int id;
     private String type;    //(debit/credit)
-    private String amount;    
+    private double amount;    
     private String description;
     private String fromAcc;
     private String toAcc;

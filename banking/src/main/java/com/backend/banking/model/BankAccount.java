@@ -1,8 +1,10 @@
 package com.backend.banking.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -63,7 +65,15 @@ public abstract class BankAccount {
     @JoinColumn(name = "customer_id")
     private IronBankProfile ironBankProfile;
 
-    @OneToMany(mappedBy ="bankAccount")
+    @OneToMany(mappedBy ="bankAccount", cascade = CascadeType.ALL)
     private List<Transaction> transactions;
 
+    public BankAccount() {
+        this.transactions = new ArrayList<Transaction>();
+    }
+
+    public void addTransaction( BankAccount bankAccount, Transaction transaction) {
+        List<Transaction> transactionsList = bankAccount.getTransactions();
+        transactionsList.add(transaction);
+    }
 }

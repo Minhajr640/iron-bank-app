@@ -1,40 +1,41 @@
 package com.backend.banking.service.async;
-
-import java.time.LocalDateTime;
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-
-import com.backend.banking.model.CheckingAccount;
-import com.backend.banking.model.Transaction;
-import com.backend.banking.repository.CheckingAccountRepository;
+import com.backend.banking.service.TransferService;
+import com.backend.banking.utils.IronBankAccount;
+import com.backend.banking.utils.transferfunctionality.TransferFormDTO;
 
 import jakarta.transaction.Transactional;
 
 
 //A class meant to add a deposit transaction to checking account for testing purposes.
-@Transactional
 @Service
 public class AsyncPromoDeposit {
     
-    private CheckingAccountRepository checkingAccRepo;
+    @Autowired
+    private TransferService transferService;
 
-    public AsyncPromoDeposit(CheckingAccountRepository checkingAccRepo) {
-        this.checkingAccRepo = checkingAccRepo;
+    @Autowired
+    IronBankAccount ironBankAcc;
+
+    public AsyncPromoDeposit(TransferService transferService) {
+        this.transferService = transferService;
+
     }
 
     @Async
+    @Transactional
     public void promoDeposit(double depositAmount, String accountNumber) {
-        CheckingAccount account = checkingAccRepo.getCheckingAccountByAccountNumber(accountNumber);
-        account.deposit(500.00);
-        Transaction transaction = new Transaction();
-        transaction.setType("credit");
-        transaction.setDescription("Promo deposit");
-        transaction.setFromAcc("bank");
-        transaction.setToAcc(accountNumber);
-        transaction.setDate(LocalDateTime.now());
-        transaction.setStatus("completed");
-        transaction.setNewTotalBalance(account.getTotalBalance());
-        account.addTransaction(account, transaction);
+        TransferFormDTO transferForm = new TransferFormDTO();
+        transferForm.setAccountToCredit(accountNumber);
+        transferForm.setAccountToDebit(ironBankAcc.getAccountNumber());
+        transferForm.setTransferAmount(depositAmount);
+        transferForm.setConfirmed(true);
+        try{
+        transferService.initiateTransfer(transferForm);
+        } catch (Exception e) {
+            return;
+        }
     }
 }

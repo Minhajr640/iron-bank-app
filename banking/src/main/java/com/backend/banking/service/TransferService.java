@@ -70,7 +70,7 @@ public class TransferService {
 
         Transaction debitTransaction = new Transaction();
         debitTransaction.setType("debit");
-        debitTransaction.setAmount(String.valueOf(transferForm.getTransferAmount()));
+        debitTransaction.setAmount(transferForm.getTransferAmount());
         debitTransaction.setDescription("Transfer to " + transferForm.getAccountToCredit()+" via online banking.");
         debitTransaction.setFromAcc(transferForm.getAccountToDebit());
         debitTransaction.setToAcc(transferForm.getAccountToCredit());

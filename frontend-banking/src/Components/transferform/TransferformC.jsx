@@ -7,6 +7,12 @@ import { useEffect } from "react";
 import api from "../../api/AxiosConfig";
 import { FcCheckmark } from "react-icons/fc";
 
+
+/*
+A two part form that allows users to make balance transfer requests between their accounts. 
+The first part involves putting in the transfer information and the second part asks to confirm
+the transfer details. 
+ */
 function TransferformC() {
 
 const {register, handleSubmit, formState: {errors}, setValue, watch } = useForm();
@@ -21,7 +27,6 @@ const [selectedFromAccount, setSelectedFromAccount] = useState(null);
 const [selectedToAccount, setSelectedToAccount] = useState(null);
 const [showSuccessBox, setShowSuccessBox]=useState(false);
 const [successMessage, setSuccessMessage]=useState('');
-
 const transferAmount = watch("transferAmount");
 
 useEffect(() => {
@@ -30,8 +35,7 @@ useEffect(() => {
 
 const fetchAccounts = async () => {
     try{
-        const olBankingId = localStorage.getItem('olBankingId');
-        const response = await api.get(`/ironbank/onlinebanking/dashboard/${olBankingId}`)
+        const response = await api.get(`/ironbank/onlinebanking/dashboard`)
 
         const allAccounts = [
             ...(response.data.checkingAccounts || []).map(acc => ({...acc, type: 'checking' })),
@@ -119,7 +123,7 @@ if(loading) {
 if (accounts.length === 0) {
     return (
         <div className= "no-accounts">
-            <p>No accounts to transfer from.</p>
+            <p className="error-message">No accounts to transfer from.</p>
             <button onClick={() => navigate('/accDashboard')}>Go back</button>
         </div>
     );
@@ -131,7 +135,7 @@ return (
 
     <div className="transfer-form-container">
         <h2>Transfer Money</h2>
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className="error-message"><p className="error-message">{error}</p></div>}
             <form onSubmit={handleSubmit(onSubmit)}>
                 {step === 1 && (
                     <div className="form-step">

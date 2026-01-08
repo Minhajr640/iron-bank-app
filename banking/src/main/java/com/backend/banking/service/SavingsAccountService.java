@@ -37,8 +37,8 @@ public class SavingsAccountService {
     public void openAccount(SavingsAccount savingsAccount) {
         savingsAccount.setAccountStatus("open");
         savingsAccount.setAccountNumber(AccountNumberGenerator.generateSavingsAccountNumber());
-        savingsAccount.setAvailableBalance(0.00);
-        savingsAccount.setTotalBalance(0.00);
+        savingsAccount.setAvailableBalance(25000.00);
+        savingsAccount.setTotalBalance(25000.00);
         savingsAccount.setPendingCredit(0.00);
         savingsAccount.setPendingDebit(0.00);
         savingsAccount.setAccruedInterest(0.00);

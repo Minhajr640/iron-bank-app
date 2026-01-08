@@ -1,8 +1,5 @@
 package com.backend.banking.model;
 
-
-import java.util.List;
-
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import lombok.Data;
@@ -55,8 +52,4 @@ public class CheckingAccount extends BankAccount {
         }
     }
 
-    public void addTransaction( BankAccount bankAccount, Transaction transaction) {
-        List<Transaction> transactionsList = bankAccount.getTransactions();
-        transactionsList.add(transaction);
-    }
 }

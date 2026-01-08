@@ -35,10 +35,10 @@ function App() {
       <Route path="/olbprofilecreation" element={<OlbProfileCreation/>}/>
       <Route path="/accountchoice" element={<AccountChoicePage/>}/>
       <Route path="/accountlogin" element={<AccountLoginPage setLoggedIn={setLoggedIn}/>}/>
-      <Route path="/accDashboard" element={<ProtectedRoute><AccDashBoardPage/></ProtectedRoute>}/>
+      <Route path="/accDashboard" element={<ProtectedRoute><AccDashBoardPage setLoggedIn={setLoggedIn}/></ProtectedRoute>}/>
       <Route path="/transferform" element={<ProtectedRoute><TransferFormPage/></ProtectedRoute>}/>
       <Route path="/transactions/:accountNumber" element={<ProtectedRoute><TransactionsPage/></ProtectedRoute>}/>
-      <Route path="/ironbank/profile" element={<ProtectedRoute><ProfileDashboardPage/></ProtectedRoute>} />
+      <Route path="/profile" element={<ProtectedRoute><ProfileDashboardPage/></ProtectedRoute>} />
       </Routes>
     </Router>
   </div>

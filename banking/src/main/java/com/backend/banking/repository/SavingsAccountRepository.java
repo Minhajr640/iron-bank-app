@@ -12,5 +12,6 @@ import com.backend.banking.model.SavingsAccount;
 @Repository
 public interface SavingsAccountRepository extends JpaRepository<SavingsAccount, Integer>{
 
-    public List<SavingsAccount> findAllAccountsByAccountStatus(String accountStatus);    
+    public List<SavingsAccount> findAllAccountsByAccountStatus(String accountStatus);
+
 } 

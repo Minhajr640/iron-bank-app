@@ -5,7 +5,14 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 
 
-
+/* 
+A form component for users that have no accounts or profiles with the bank. 
+The form is seperated into two parts. The first part is to gather personal information and
+the second part is to gather drivers license information to verify identity.
+If submitted successfully and backend return ok status, a row is created for the client in the 
+IronBankProfile table which allows them to create online banking accounts and 
+open checking or savings accounts.
+*/
 
 function AccountFormC() {
 

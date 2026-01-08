@@ -47,6 +47,8 @@ public class BankAccountController {
     //A private endpoint that accepts requests to obtain a list of transactions for an account.
     @GetMapping("/ironbank/accounts/transactions/{accountNumber}")
     public ResponseEntity<List<TransactionDTO>> getTransactionsList(@PathVariable String accountNumber) {
+        System.out.println("account Number " + accountNumber);
+        System.out.println(bankAccountService.getAllTransactionsByAccount(accountNumber));
         return new ResponseEntity<>(bankAccountService.getAllTransactionsByAccount(accountNumber), HttpStatus.OK);
     }
 

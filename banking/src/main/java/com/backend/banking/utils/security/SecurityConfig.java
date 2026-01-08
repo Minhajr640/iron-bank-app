@@ -39,6 +39,7 @@ public class SecurityConfig {
                 .requestMatchers("/ironbank/accounts/new").permitAll()
                 .requestMatchers("/ironbank/submitform").permitAll()
                 .requestMatchers("/ironbank/onlinebanking/findprofile").permitAll()
+                .requestMatchers("/ironbank/accounts/transactions/**").permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) //stateless- server wont store the sessions
